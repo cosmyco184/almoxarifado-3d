@@ -1,0 +1,16 @@
+﻿node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+
+/npm
+/App_seguro_16_122.tsx
+
+/node_modules/
+
+/src/App_antigo.tsx
+/src/App_backup_auditoria.tsx
+/src/App_backup_remover_localizacao.tsx

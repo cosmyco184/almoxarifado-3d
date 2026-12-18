@@ -1,0 +1,35 @@
+IMPORTADOR DE PRODUTOS — COMARCO ALMOXARIFADO 3D
+
+Esta versão conecta a tela "Importar produtos" à função segura
+public.importar_produtos_estoque_inicial(JSONB), já criada no banco do projeto atual.
+
+O QUE FOI AJUSTADO NESTA VERSÃO
+- A tela envia o lote inteiro para a função segura do Supabase.
+- O banco valida novamente o administrador e os dados.
+- A importação do lote é transacional: se um item causar erro, o lote inteiro é cancelado.
+- Produtos existentes são preservados e informados como duplicados.
+- Quantidades positivas geram entrada na localização temporária.
+- Quantidades zero cadastram o produto sem movimentação.
+- O leitor também identifica código do fabricante quando a marca não aparece no final da descrição.
+
+COMO USAR
+1. Extraia este ZIP por cima da pasta atual do projeto, mantendo o arquivo .env.local que já existe.
+2. Não apague nem compartilhe o .env.local; ele contém as configurações privadas do seu projeto.
+3. No terminal do VS Code, execute:
+   npm install
+   npm run dev
+4. Entre no site com a conta administradora.
+5. No menu lateral, abra "Importar produtos".
+6. Cole as linhas copiadas do sistema antigo, confira e corrija a prévia.
+7. Faça primeiro um teste com 2 ou 3 produtos que você possa conferir no banco.
+8. Só depois considere importar a lista completa.
+
+IMPORTANTE
+- Não execute supabase/schema.sql novamente.
+- A função já foi criada no banco atual; não precisa executar o arquivo
+  supabase/importar_produtos_estoque_inicial.sql novamente.
+- Esse arquivo SQL foi incluído apenas como referência/backup para implantação futura.
+- Não use SQL Editor para testar a importação: ele não envia a sessão autenticada
+  e auth.uid() fica nulo. Faça o teste pela tela do site com a conta admin.
+- O ZIP não inclui .env.local nem node_modules.
+- Faça backup do banco antes da importação real.

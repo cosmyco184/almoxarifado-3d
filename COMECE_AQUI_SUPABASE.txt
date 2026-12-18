@@ -1,0 +1,17 @@
+ALMOXARIFADO 3D — PRIMEIRA ETAPA ONLINE
+
+1) Faça uma cópia de segurança da pasta atual do projeto.
+2) Extraia este ZIP em uma pasta nova (ou aplique os arquivos sobre uma cópia).
+3) Abra o terminal na pasta do projeto e execute:
+   npm install
+4) Crie um projeto no Supabase (https://supabase.com/).
+5) No Supabase, abra SQL Editor > New query, cole o conteúdo de supabase/schema.sql e execute.
+6) Em Project Settings > API, copie Project URL e a chave anon/public.
+7) Copie .env.example para .env.local e preencha VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY.
+8) Não compartilhe a chave service_role. Ela nunca deve ficar no navegador.
+
+IMPORTANTE:
+- Esta etapa prepara o banco e o cliente de conexão; ainda não ativa telas de login/cadastro.
+- O primeiro usuário administrador e as permissões administrativas serão configurados na próxima etapa.
+- Antes de usar com estoque real, revisar permissões/RLS e testar entradas, retiradas e ajustes.
+- A chave do Supabase é por projeto; não envie senha pessoal nem service_role aqui.
